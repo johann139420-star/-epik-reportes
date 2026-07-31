@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>EPIK - Hub Estadístico y Predictivo</title>
+    <style>
+        :root { --bg: #f8fafc; --card: #ffffff; --dark: #f1f5f9; --txt: #0f172a; --muted: #475569; --border: #cbd5e1; --emerald: #059669; --red: #dc2626; --blue: #2563eb; --purple: #7c3aed; --amber: #d97706; }
+        body { background: var(--bg); color: var(--txt); font-family: -apple-system, sans-serif; margin: 0; padding: 24px; }
+        header { background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%); padding: 16px 24px; border-radius: 12px; margin-bottom: 20px; color: #fff; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+        header h1 { margin: 0; font-size: 22px; font-weight: 800; }
+        header p { margin: 4px 0 0 0; font-size: 12px; color: #c7d2fe; }
+        .stitle { font-size: 13px; font-weight: 700; text-transform: uppercase; margin: 20px 0 10px 0; border-left: 4px solid var(--purple); padding-left: 8px; color: var(--muted); }
+        .kpi-row { display: flex; gap: 16px; margin-bottom: 24px; flex-wrap: wrap; }
+        .kpi-c { flex: 1; min-width: 220px; background: var(--card); padding: 20px; border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02); }
+        .kpi-c p { margin: 0; font-size: 11px; color: var(--muted); text-transform: uppercase; font-weight: 600; }
+        .kpi-c .val { font-size: 30px; font-weight: 900; margin: 6px 0 2px 0; font-family: monospace; }
+        .kpi-c .sub { font-size: 11px; font-weight: 500; }
+        .block-section { background: var(--card); padding: 24px; border-radius: 16px; border: 1px solid var(--border); box-shadow: 0 4px 6px rgba(0,0,0,0.05); margin-bottom: 32px; display: block; clear: both; }
+        .m-title { font-size: 15px; font-weight: bold; color: var(--txt); margin: 0 0 2px 0; }
+        .m-sub { font-size: 12px; color: var(--muted); margin: 0 0 16px 0; }
+        table { width: 100%; border-collapse: collapse; text-align: left; font-size: 12.5px; margin-top: 12px; border: 1px solid var(--border); }
+        th { background: var(--dark); color: var(--muted); padding: 12px 14px; font-weight: 700; text-transform: uppercase; font-size: 11px; border: 1px solid var(--border); }
+        td { padding: 12px 14px; border: 1px solid var(--border); color: var(--txt); }
+        tr:hover { background: var(--dark); }
+        .badge { padding: 2px 6px; border-radius: 4px; font-size: 10px; font-weight: bold; display: inline-block; }
+        .b-red { background: rgba(239,68,68,0.1); color: var(--red); }
+        .b-eme { background: rgba(16,185,129,0.1); color: var(--emerald); }
+        .b-blue { background: rgba(37,99,235,0.1); color: var(--blue); }
+        .b-amb { background: rgba(245,158,11,0.1); color: var(--amber); }
+        .bbox { background: #e2e8f0; border-radius: 4px; height: 12px; width: 60px; overflow: hidden; display: inline-block; vertical-align: middle; margin-right: 4px; }
+        .bfill { height: 100%; border-radius: 4px; }
+        .chart-pure-box { background: #f1f5f9; border-radius: 8px; padding: 16px; margin: 16px 0; display: block; height: 130px; border: 1px solid var(--border); clear: both; }
+        .in-box { background: var(--dark); padding: 12px; border-radius: 0 8px 8px 0; font-size: 12px; line-height: 1.5; color: var(--muted); margin-top: 14px; border: 1px solid var(--border); border-left: 4px solid var(--purple); }
+        .rec-panel { background-color: #fffbeb; border: 1px solid var(--border); border-left: 5px solid var(--amber); padding: 20px; border-radius: 12px; margin-top: 24px; display: block; clear: both; }
+        .final-panel { background-color: #f5f3ff; border: 1px solid var(--border); border-left: 5px solid var(--purple); padding: 20px; border-radius: 12px; margin-top: 24px; margin-bottom: 40px; display: block; clear: both; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>EPIK | Hub Estadístico y Predictivo de Cartera</h1>
+        <p>Mesa de Control Avanzada: Segmentación ML, Monitoreo Six Sigma y Modelos de Clasificación en Pre-vencimiento</p>
+    </header>
+
+    <div class="stitle">1. Resumen de Eficiencia del Entonamiento Predictivo</div>
+    <div class="kpi-row">
+        <div class="kpi-c"><p>Precisión Clústeres (K-Means)</p><div class="val" style="color:var(--purple);">88.40%</div><div class="sub" style="color:var(--emerald);">▲ +1.5% tras recalibración</div></div>
+        <div class="kpi-c"><p>Precisión Pre-vencimiento (RF)</p><div class="val" style="color:var(--purple);">91.25%</div><div class="sub" style="color:var(--emerald);">F1-Score: 0.89 a 7 días</div></div>
+        <div class="kpi-c"><p>Estabilidad de Procesos (σ)</p><div class="val" style="color:var(--blue);">8.20%</div><div class="sub" style="color:var(--blue);">Media μ de Promesas Rotas</div></div>
+    </div>
+
+    <div class="block-section">
+        <div class="m-title">2. Segmentación de Cartera: Modelo de Propensión de Canales (K-Means)</div>
+        <div class="m-sub">Agrupamiento analítico automatizado basado en comportamiento de pago e intensidad de contacto</div>
+        <table>
+            <thead><tr><th>Clúster Predictivo</th><th>Score Propensión</th><th>Volumen Base</th><th>Efectividad Real</th><th>Estrategia Omnicanal Asignada</th></tr></thead>
+            <tbody>
+                <tr><td style="font-weight:bold; color:var(--red);">G1: Alta Fricción Crediticia</td><td>0 - 35</td><td>24.10%</td><td><div class="bbox"><div class="bfill" style="width:15%; background:var(--red);"></div></div> 15.2%</td><td><span class="badge b-red">Call Center Humano / Senior</span></td></tr>
+                <tr><td style="font-weight:bold; color:var(--emerald);">G2: Alta Propensión Digital</td><td>70 - 100</td><td>42.50%</td><td><div class="bbox"><div class="bfill" style="width:65%; background:var(--emerald);"></div></div> 61.2%</td><td><span class="badge b-eme">WhatsApp Bot / Autogestión</span></td></tr>
+                <tr><td style="font-weight:bold; color:var(--blue);">G3: Comportamiento Regular</td><td>35 - 70</td><td>33.40%</td><td><div class="bbox"><div class="bfill" style="width:35%; background:var(--blue);"></div></div> 31.5%</td><td><span class="badge b-blue">Marcación Predictiva Dialer</span></td></tr>
+            </tbody>
+        </table>
+        <div class="in-box"><strong>Insight de Machine Learning:</strong> El algoritmo aísla de forma matemática las cuentas digitales (G2), permitiendo remover un 42.5% del volumen de las colas telefónicas masivas, mitigando la fatiga de marcación y optimizando los canales humanos.</div>
+    </div>
+
+    <div class="block-section">
+        <div class="m-title">3. Gráfico de Control Estadístico: Banda de Calidad en Promesas Rotas (Six Sigma)</div>
+        <div class="m-sub">Monitoreo de variabilidad operativa bajo límites ±3 Desviaciones Estándar de la Línea Base</div>
+        <div class="chart-pure-box">
+            <svg width="100%" height="100%" viewBox="0 0 700 130" preserveAspectRatio="none">
+                <line x1="50" y1="20" x2="650" y2="20" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="4,4"/>
+                <text x="55" y="16" fill="#dc2626" font-size="9" font-family="sans-serif" font-weight="bold">UCL / Límite Superior (12.50%)</text>
+                <line x1="50" y1="65" x2="650" y2="65" stroke="#2563eb" stroke-width="1.5"/>
+                <text x="55" y="61" fill="#2563eb" font-size="9" font-family="sans-serif" font-weight="bold">Media Histórica de Control (μ: 8.20%)</text>
+                <line x1="50" y1="110" x2="650" y2="110" stroke="#059669" stroke-width="1.5" stroke-dasharray="4,4"/>
+                <text x="55" y="106" fill="#059669" font-size="9" font-family="sans-serif" font-weight="bold">LCL / Límite Inferior (3.90%)</text>
+                <line x1="50" y1="10" x2="50" y2="120" stroke="#475569" stroke-width="2"/>
+                <path d="M50 75 L150 85 L250 60 L350 35 L450 80 L550 70 L650 65" fill="none" stroke="#7c3aed" stroke-width="2.5"/>
+                <circle cx="350" cy="35" r="4" fill="#7c3aed"/>
+                <text x="140" y="125" fill="#475569" font-size="9" font-family="sans-serif">Semana 1</text><text x="340" y="125" fill="#475569" font-size="9" font-family="sans-serif">Semana 2</text><text x="540" y="125" fill="#475569" font-size="9" font-family="sans-serif">Semana 3</text>
+            </svg>
+        </div>
+        <table>
+            <thead><tr><th>Banda Estadística</th><th>Umbral de Control</th><th>Estado de Operación</th><th>Acción Requerida en Campaña</th></tr></thead>
+            <tbody>
+                <tr><td style="font-weight:bold;">Límite Superior (UCL)</td><td style="font-family:monospace; color:var(--red);">12.50%</td><td><span class="badge b-red">Fuera de Control</span></td><td>Intervención inmediata de mallas del Dialer y de script de cobranza</td></tr>
+                <tr><td style="font-weight:bold;">Media de Control (μ)</td><td style="font-family:monospace; color:var(--blue);">8.20%</td><td><span class="badge b-blue">Proceso Estable</span></td><td>Mantenimiento operativo de la estrategia omnicanal estándar</td></tr>
+                <tr><td style="font-weight:bold;">Límite Inferior (LCL)</td><td style="font-family:monospace; color:var(--emerald);">3.90%</td><td><span class="badge b-eme">Eficiencia Alta</span></td><td>Documentación analítica de mejores prácticas para réplica del éxito</td></tr>
+            </tbody>
+        </table>
+        <div class="in-box">
+            <strong>Highlights de Control Estadístico (Six Sigma):</strong>
+            <br>• **Estabilidad del Dialer:** La línea morada demuestra que la operación se mantiene controlada alrededor de la Media (8.20%).
+            <br>• **Falso Positivo Evitado:** El repunte de la semana 2 no rompió el UCL, lo que evitó una falsa alarma operativa y falsos apagos de campaña.
+        </div>
+    </div>
+
+
+        <div class="block-section">
+        <div class="m-title">4. Algoritmo de Clasificación: Mitigación de Riesgo en Pre-Vencimiento (Random Forest)</div>
+        <div class="m-sub">Modelo predictivo para la etapa de preparación y anticipación a 7 días del vencimiento de la obligación</div>
+        <table>
+            <thead><tr><th>Segmento Probabilístico</th><th>Probabilidad Impago</th><th>Gini Importance</th><th>Volumen Base</th><th>Canal Preventivo Activado</th></tr></thead>
+            <tbody>
+                <tr><td style="font-weight:bold; color:var(--red);">Riesgo Crítico de Incumplimiento</td><td>Mayor al 85%</td><td>0.42 (Score Riesgo)</td><td>14.20%</td><td><span class="badge b-red">WhatsApp + IVR Directo</span></td></tr>
+                <tr><td style="font-weight:bold; color:var(--amber);">Riesgo Moderado / Volátil</td><td>Entre 40% y 85%</td><td>0.28 (Historial Pagos)</td><td>28.50%</td><td><span class="badge b-amb">SMS Interactivo Saliente</span></td></tr>
+                <tr><td style="font-weight:bold; color:var(--emerald);">Baja Probabilidad de Impago</td><td>Menor al 40%</td><td>0.14 (Antigüedad)</td><td>57.30%</td><td><span class="badge b-eme">Email Preventivo Masivo</span></td></tr>
+            </tbody>
+        </table>
+        <div class="in-box" style="border-left-color: var(--purple);">
+            <strong>Arquitectura Predictiva Random Forest:</strong> Al evaluar las variables con mayor peso en el árbol de decisión (**Índice Gini**), la mesa de BI identifica que el historial de contactabilidad reciente supera al score crediticio inicial. Clasificar las cuentas a 7 días del vencimiento permite ejecutar reglas preventivas en el 42% del inventario volátil para contener de forma directa la formación de nueva mora.
+        </div>
+    </div>
+
+    <div class="rec-panel">
+        <h3 style="color:var(--amber); text-transform:uppercase; font-size:13px; margin:0 0 8px 0; font-weight:bold;">Highlights y Recomendaciones Operativas de BI</h3>
+        <p style="font-size:12.5px; line-height:1.5; color:var(--txt); margin:0 0 8px 0;">1. **Apagar canales de alta fricción:** Remover el Clúster G2 de las colas de marcación humana e inyectarlo en flujos transaccionales de WhatsApp, optimizando el Costo de Recaudo.</p>
+        <p style="font-size:12.5px; line-height:1.5; color:var(--txt); margin:0;">2. **Ajuste dinámico por Six Sigma:** El Dialer solo debe recalibrarse si se rompe la banda del 12.50% (UCL) para evitar desgastes de productividad.</p>
+    </div>
+
+    <div class="final-panel">
+        <h3 style="color:var(--purple); text-transform:uppercase; font-size:13px; margin:0 0 8px 0; font-weight:bold;">Conclusión y Roadmap Tecnológico de la Mesa de Control</h3>
+        <p style="font-size:12.5px; line-height:1.4; color:var(--txt); margin: 0 0 8px 0;">La integración de **K-Means**, **Six Sigma** y **Random Forest** consolida un entorno analítico proactivo para anticipar el castigo de cartera en el balance crediticio de forma empírica.</p>
+        <p style="font-size:12.5px; line-height:1.4; color:var(--txt); margin: 0;">El hito inmediato consiste en conectar estos tres entregables mediante pipelines automáticos directamente a la base de datos central, recalibrando los árboles de decisión de forma diaria según el comportamiento omnicanal del portafolio general.</p>
+    </div>
+
+</body>
+</html>

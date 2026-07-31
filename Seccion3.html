@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>EPIK - Scorecard Operativo de Agentes</title>
+    <style>
+        :root { --bg: #f8fafc; --card: #ffffff; --dark: #f1f5f9; --txt: #0f172a; --muted: #475569; --border: #cbd5e1; --emerald: #059669; --red: #dc2626; --blue: #2563eb; --purple: #7c3aed; --amber: #d97706; }
+        body { background: var(--bg); color: var(--txt); font-family: -apple-system, sans-serif; margin: 0; padding: 24px; }
+        header { background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); padding: 16px 24px; border-radius: 12px; margin-bottom: 20px; color: #fff; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+        header h1 { margin: 0; font-size: 22px; font-weight: 800; }
+        header p { margin: 4px 0 0 0; font-size: 12px; color: #cbd5e1; }
+        .stitle { font-size: 13px; font-weight: 700; text-transform: uppercase; margin: 20px 0 10px 0; border-left: 4px solid var(--blue); padding-left: 8px; color: var(--muted); }
+        .kpi-grid-10 { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin-bottom: 24px; }
+        .kpi-c { background: var(--card); padding: 12px; border-radius: 10px; border: 1px solid var(--border); box-shadow: 0 2px 4px rgba(0,0,0,0.02); }
+        .kpi-c p { margin: 0; font-size: 9px; color: var(--muted); text-transform: uppercase; font-weight: 700; letter-spacing: 0.02em; line-height: 1.2; }
+        .kpi-c .val { font-size: 20px; font-weight: 900; margin: 4px 0; font-family: monospace; }
+        .kpi-c .sub { font-size: 9.5px; font-weight: bold; font-family: monospace; }
+        .block-section { background: var(--card); padding: 24px; border-radius: 16px; border: 1px solid var(--border); box-shadow: 0 4px 6px rgba(0,0,0,0.05); margin-bottom: 32px; display: block; clear: both; }
+        .m-title { font-size: 15px; font-weight: bold; color: var(--txt); margin: 0 0 2px 0; }
+        .m-sub { font-size: 12px; color: var(--muted); margin: 0 0 16px 0; }
+        .target-legend-box { background: var(--dark); border: 1px solid var(--border); border-radius: 8px; padding: 10px 14px; margin: 12px 0 16px 0; font-size: 11px; color: var(--txt); }
+        .legend-inline { display: flex; flex-wrap: wrap; gap: 14px; justify-content: space-between; font-weight: 500; }
+        .legend-item { display: inline-block; white-space: nowrap; }
+        table { width: 100%; border-collapse: collapse; text-align: left; font-size: 11.5px; margin-top: 12px; border: 1px solid var(--border); }
+        th { background: var(--dark); color: var(--muted); padding: 10px 6px; font-weight: 700; text-transform: uppercase; font-size: 10px; border: 1px solid var(--border); }
+        td { padding: 10px 6px; border: 1px solid var(--border); color: var(--txt); }
+        tr:hover { background: var(--dark); }
+        .t-green { color: var(--emerald) !important; font-weight: bold; }
+        .t-amber { color: var(--amber) !important; font-weight: bold; }
+        .t-red { color: var(--red) !important; font-weight: bold; }
+        .badge { padding: 2px 6px; border-radius: 4px; font-size: 10px; font-weight: bold; display: inline-block; }
+        .b-red { background: rgba(220,38,38,0.1); color: var(--red); }
+        .b-eme { background: rgba(5,150,105,0.1); color: var(--emerald); }
+        .b-blue { background: rgba(37,99,235,0.1); color: var(--blue); }
+        .b-amb { background: rgba(217,119,6,0.1); color: var(--amber); }
+        .bbox { background: #e2e8f0; border-radius: 4px; height: 12px; width: 40px; overflow: hidden; display: inline-block; vertical-align: middle; margin-right: 2px; }
+        .bfill { height: 100%; border-radius: 4px; }
+        .in-box { background: var(--dark); padding: 12px; border-radius: 0 8px 8px 0; font-size: 12px; line-height: 1.5; color: var(--muted); margin-top: 14px; border: 1px solid var(--border); border-left: 4px solid var(--blue); }
+        .rec-panel { background-color: #fffbeb; border: 1px solid var(--border); border-left: 5px solid var(--amber); padding: 20px; border-radius: 12px; margin-top: 24px; display: block; clear: both; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>EPIK | Scorecard de Seguimiento Operativo</h1>
+        <p>Mesa de Control de Personal: Monitoreo integral de llamadas, volumen de PTP y cumplimiento de promesas</p>
+    </header>
+
+    <div class="stitle">1. Cuadrante Integrado de Indicadores Operativos y Financieros (KPI Globales)</div>
+    <div class="kpi-grid-10">
+        <div class="kpi-c"><p>Ocupación Total</p><div class="val t-amber">84.15%</div><div class="sub" style="color:var(--muted);">Target: &ge; 85.0%</div></div>
+        <div class="kpi-c"><p>TMO / AHT Promedio</p><div class="val t-green">3m 42s</div><div class="sub" style="color:var(--muted);">Target: &le; 4m 00s</div></div>
+        <div class="kpi-c"><p>Total PTP Cargados</p><div class="val" style="color:var(--purple);">27 PTP</div><div class="sub" style="color:var(--muted);">Meta: 25 PTP</div></div>
+        <div class="kpi-c"><p>Monto Total Prometido</p><div class="val" style="color:var(--blue);">$138.3M</div><div class="sub" style="color:var(--muted);">Meta: $135.0M</div></div>
+        <div class="kpi-c"><p>Dinero Recaudado</p><div class="val t-green">$101.6M</div><div class="sub" style="color:var(--muted);">Meta: $100.0M</div></div>
+        <div class="kpi-c"><p>Kept Rate General</p><div class="val t-amber">73.46%</div><div class="sub" style="color:var(--muted);">Target: &ge; 80.0%</div></div>
+        <div class="kpi-c"><p>Llamadas del Día</p><div class="val" style="color:var(--muted);">516 Ext</div><div class="sub" style="color:var(--muted);">Target: &ge; 500 Llam.</div></div>
+        <div class="kpi-c"><p>Contactos RPC</p><div class="val" style="color:var(--emerald);">114 RPC</div><div class="sub" style="color:var(--muted);">Target: &ge; 100 RPC</div></div>
+        <div class="kpi-c"><p>RPC Rate Promedio</p><div class="val t-amber">22.09%</div><div class="sub" style="color:var(--muted);">Target: &ge; 25.0%</div></div>
+        <div class="kpi-c"><p>PTP Rate Global</p><div class="val t-amber">23.68%</div><div class="sub" style="color:var(--muted);">Target: &ge; 25.0%</div></div>
+    </div>
+
+    <div class="block-section">
+        <div class="m-title">2. Scorecard Detallado de Rendimiento y Gestión por Asesor</div>
+        <div class="m-sub">Monitoreo individual de conversión de promesas (PTP Rate) y conciliación de caja recuperada</div>
+        
+        <div class="target-legend-box">
+            <div class="legend-inline">
+                <div class="legend-item"><strong style="color:var(--purple);">🎯 RANGOS TARGET:</strong></div>
+                <div class="legend-item">**Ocupación:** <span class="t-green">&ge;85%</span> <span class="t-amber">80-84%</span> <span class="t-red">&lt;80%</span></div>
+                <div class="legend-item">**TMO / AHT:** <span class="t-green">&le;4m</span> <span class="t-amber">4m-4m30s</span> <span class="t-red">&gt;4m30s</span></div>
+                <div class="legend-item">**RPC Rate:** <span class="t-green">&ge;25%</span> <span class="t-amber">15-24%</span> <span class="t-red">&lt;15%</span></div>
+                <div class="legend-item">**PTP Rate:** <span class="t-green">&ge;25%</span> <span class="t-amber">15-24%</span> <span class="t-red">&lt;15%</span></div>
+                <div class="legend-item">**Kept Rate:** <span class="t-green">&ge;80%</span> <span class="t-amber">60-79%</span> <span class="t-red">&lt;60%</span></div>
+            </div>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Agente / ID</th>
+                    <th>Llamadas</th>
+                    <th>Ocupación</th>
+                    <th>TMO</th>
+                    <th>Llamadas RPC</th>
+                    <th>RPC Rate (%)</th>
+                    <th>PTP Cargados</th>
+                    <th>PTP Rate (%)</th>
+                    <th>Promesa Dinero</th>
+                    <th>Dinero Recaudado</th>
+                    <th>Kept Rate (%)</th>
+                    <th>Ley 2300</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td style="font-weight:bold;">Carlos Mendoza (AG-402)</td>
+                    <td>142 / día</td>
+                    <td class="t-green">87.4%</td>
+                    <td class="t-green">3m 15s</td>
+                    <td style="color:var(--emerald); font-weight:bold;">44 RPC</td>
+                    <td class="t-green">31.2%</td>
+                    <td style="color:var(--blue); font-weight:bold;">12 PTP</td>
+                    <td class="t-green">27.2%</td>
+                    <td style="font-family:monospace;">$47.1M COP</td>
+                    <td style="font-family:monospace; font-weight:bold; color:var(--emerald);">$42.1M COP</td>
+                    <td><div class="bbox"><div class="bfill" style="width:89%; background:var(--emerald);"></div></div> <span class="t-green">89.2%</span></td>
+                    <td><span class="badge b-eme">✓ Cumple</span></td>
+                </tr>
+
+
+                                <tr>
+                    <td style="font-weight:bold;">Diana Restrepo (AG-115)</td>
+                    <td>121 / día</td>
+                    <td class="t-amber">83.1%</td>
+                    <td class="t-green">3m 38s</td>
+                    <td style="color:var(--emerald); font-weight:bold;">31 RPC</td>
+                    <td class="t-green">25.6%</td>
+                    <td style="color:var(--blue); font-weight:bold;">8 PTP</td>
+                    <td class="t-green">25.8%</td>
+                    <td style="font-family:monospace;">$38.8M COP</td>
+                    <td style="font-family:monospace; font-weight:bold; color:var(--emerald);">$31.5M COP</td>
+                    <td><div class="bbox"><div class="bfill" style="width:81%; background:var(--emerald);"></div></div> <span class="t-green">81.0%</span></td>
+                    <td><span class="badge b-eme">✓ Cumple</span></td>
+                </tr>
+                <tr>
+                    <td style="font-weight:bold;">Andrés Castro (AG-092)</td>
+                    <td>155 / día</td>
+                    <td class="t-amber">81.5%</td>
+                    <td class="t-green">4m 05s</td>
+                    <td style="color:var(--amber); font-weight:bold;">28 RPC</td>
+                    <td class="t-amber">18.0%</td>
+                    <td style="color:var(--blue); font-weight:bold;">5 PTP</td>
+                    <td class="t-amber">17.8%</td>
+                    <td style="font-family:monospace;">$30.3M COP</td>
+                    <td style="font-family:monospace; font-weight:bold; color:var(--amber);">$18.9M COP</td>
+                    <td><div class="bbox"><div class="bfill" style="width:62%; background:var(--amber);"></div></div> <span class="t-amber">62.3%</span></td>
+                    <td><span class="badge b-amb">⚠️ Al Límite</span></td>
+                </tr>
+                <tr>
+                    <td style="font-weight:bold; color:var(--red);">Jhonatan Gómez (AG-233)</td>
+                    <td>98 / día</td>
+                    <td class="t-red">72.3%</td>
+                    <td class="t-red">4m 58s</td>
+                    <td style="color:var(--red); font-weight:bold;">11 RPC</td>
+                    <td class="t-red">11.2%</td>
+                    <td style="color:var(--blue); font-weight:bold;">2 PTP</td>
+                    <td class="t-red">18.1%</td>
+                    <td style="font-family:monospace;">$22.1M COP</td>
+                    <td style="font-family:monospace; font-weight:bold; color:var(--red);">$9.2M COP</td>
+                    <td><div class="bbox"><div class="bfill" style="width:41%; background:var(--red);"></div></div> <span class="t-red">41.5%</span></td>
+                    <td><span class="badge b-red">❌ Infracción</span></td>
+                </tr>
+            </tbody>
+        </table>
+        
+        <div class="in-box">
+            <strong>Diagnóstico y Análisis de Comportamiento Humano:</strong> Al contrastar las filas de rendimiento contra el Panel de Umbrales Lógicos (Leyenda BI) superior, las desviaciones operativas quedan en clara evidencia. Carlos Mendoza supera holgadamente los targets ideales de la Fintech, consolidando un recaudo sobresaliente en verde. En contraposición, el ID AG-233 se tiñe enteramente de rojo crítico debido a una Ocupación deficiente del 72.3% (Target &ge; 85%) y un AHT severamente desviado (4m 58s), lo que bloquea su contactabilidad útil y genera acuerdos frágiles que deprimen la caja real.
+        </div>
+    </div>
+
+    <div class="rec-panel">
+        <h3 style="color:var(--amber); text-transform:uppercase; font-size:13px; margin:0 0 8px 0; font-weight:bold;">Plan de Retroalimentación y Acciones Clínicas de Supervisión</h3>
+        <p style="font-size:12.5px; line-height:1.5; color:var(--txt); margin:0 0 8px 0; font-family: sans-serif;">
+            1. **Intervención Inmediata sobre Indicadores Rojos:** Forzar auditoría obligatoria sobre cualquier asesor cuyo rendimiento se ubique en los rangos de semáforo rojo detallados en la leyenda de targets (Kept Rate &lt; 60% u Ocupación &lt; 80%). Se suspenderán sus privilegios de discado manual y pasarán a clínicas de escucha con los asesores Top Performer.
+        </p>
+        <p style="font-size:12.5px; line-height:1.5; color:var(--txt); margin:0; font-family: sans-serif;">
+            2. **Alertas Dinámicas por Infracción Normativa:** Configurar un disparador en el CRM que congele automáticamente el muelle de gestión de cualquier agente que vulnere las bandas horarias legales, blindando las bases de datos de la compañía ante auditorías externas bajo el marco regulatorio en Colombia (Ley 2300).
+        </p>
+    </div>
+
+</body>
+</html>

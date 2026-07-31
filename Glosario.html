@@ -1,0 +1,180 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>EPIK - Glosario Analítico e Ingeniería de KPI</title>
+    <style>
+        :root { --bg: #f8fafc; --card: #ffffff; --dark: #f1f5f9; --txt: #0f172a; --muted: #475569; --border: #cbd5e1; --emerald: #059669; --blue: #2563eb; --purple: #7c3aed; --rose: #e11d48; --amber: #d97706; }
+        body { background: var(--bg); color: var(--txt); font-family: -apple-system, sans-serif; margin: 0; padding: 24px; }
+        header { background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%); padding: 18px 24px; border-radius: 12px; margin-bottom: 20px; color: #fff; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+        header h1 { margin: 0; font-size: 22px; font-weight: 800; }
+        header p { margin: 4px 0 0 0; font-size: 12px; color: #c7d2fe; }
+        .block { background: var(--card); padding: 20px; border-radius: 16px; border: 1px solid var(--border); box-shadow: 0 4px 6px rgba(0,0,0,0.05); margin-bottom: 24px; }
+        .section-group { display: block; clear: both !important; margin-bottom: 28px; width: 100%; }
+        .title { font-size: 14px; font-weight: 800; text-transform: uppercase; margin: 20px 0 12px 0; padding-bottom: 4px; border-bottom: 2px solid var(--border); }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 14px; width: 100%; }
+        .item { background: var(--card); padding: 14px; border-radius: 10px; border: 1px solid var(--border); position: relative; padding-left: 18px; display: flex; flex-direction: column; justify-content: space-between; }
+        .item::before { content: ""; position: absolute; top: 0; left: 0; width: 4px; height: 100%; }
+        .c-fin::before { background: var(--emerald); } .c-efi::before { background: var(--purple); } .c-cc::before { background: var(--blue); } .c-cal::before { background: var(--rose); } .c-est::before { background: var(--amber); }
+        .badge { display: inline-block; font-size: 9px; font-weight: 700; padding: 2px 5px; border-radius: 4px; text-transform: uppercase; margin-bottom: 6px; width: fit-content; }
+        .b-fin { background: rgba(5,150,105,0.1); color: var(--emerald); } .b-efi { background: rgba(124,58,237,0.1); color: var(--purple); } .b-cc { background: rgba(37,99,235,0.1); color: var(--blue); } .b-cal { background: rgba(225,29,72,0.1); color: var(--rose); } .b-est { background: rgba(217,119,6,0.1); color: var(--amber); }
+        .item strong { display: block; font-size: 13.5px; margin-bottom: 4px; }
+        .item p { margin: 0 0 10px 0; font-size: 11.5px; color: var(--muted); line-height: 1.4; }
+        .f-box { background: var(--dark); border: 1px dashed var(--border); border-radius: 6px; padding: 6px; font-family: monospace; font-size: 10.5px; text-align: center; margin-top: auto; font-weight: bold; }
+        .f-txt { font-size: 8.5px; text-transform: uppercase; color: var(--muted); display: block; margin-bottom: 1px; font-family: -apple-system, sans-serif; }
+    </style>
+</head>
+<body>
+
+    <div class="block">
+        
+        <!-- SECCIÓN 1: FINANCIEROS -->
+        <div class="section-group">
+            <div class="title" style="color: var(--emerald);">📊 1. Indicadores Financieros y Desempeño de Cartera</div>
+            <div class="grid">
+                <div class="item c-fin">
+                    <div><span class="badge b-fin">Financiero</span><strong>Efectividad de Recuperación</strong><p>Cumplimiento del recaudo monetario real frente al presupuesto financiero establecido. Monitorea directamente la inyección de flujo de caja libre.</p></div>
+                    <div class="f-box"><span class="f-txt">Fórmula Analítica</span>(Monto Total Recaudado / Presupuesto Meta Asignado) * 100</div>
+                </div>
+                <div class="item c-fin">
+                    <div><span class="badge b-fin">Financiero</span><strong>Monto Total Recuperado (Recaudo Real)</strong><p>Valor absoluto en dinero efectivamente ingresado a las cuentas de la compañía por concepto de normalización de obligaciones vencidas en conciliación bancaria.</p></div>
+                    <div class="f-box"><span class="f-txt">Fórmula Analítica</span>∑(Pagos Efectivos Procesados - Reversiones por Rechazo)</div>
+                </div>
+                <div class="item c-fin">
+                    <div><span class="badge b-fin">Financiero</span><strong>FPD (First Payment Default)</strong><p>Porcentaje de créditos desembolsados cuya primera cuota cae en mora. Alerta de forma temprana desvíos severos en los modelos de originación y colocación.</p></div>
+                    <div class="f-box"><span class="f-txt">Fórmula Analítica</span>(Cuentas con Cuota 1 en Mora / Total Créditos Desembolsados) * 100</div>
+                </div>
+                <div class="item c-fin">
+                    <div><span class="badge b-fin">Financiero</span><strong>Roll Rate Risk (Mora 30 a Mora 60)</strong><p>Velocidad de transición estadística del portafolio. Calcula qué porcentaje de la cartera en mora temprana se desplaza hacia un tramo de mora profunda al mes siguiente.</p></div>
+                    <div class="f-box"><span class="f-txt">Fórmula Analítica</span>(Saldo en Mora 60 en Mes [t] / Saldo en Mora 30 en Mes [t-1]) * 100</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECCIÓN 2: PROMESAS -->
+        <div class="section-group">
+            <div class="title" style="color: var(--purple);">⚙️ 2. Eficiencia Operativa y Control de Compromisos</div>
+            <div class="grid">
+                <div class="item c-efi">
+                    <div><span class="badge b-efi">Eficiencia</span><strong>PTP Rate (Tasa de Promesas de Pago)</strong><p>Capacidad de persuasión del equipo humano. Representa el porcentaje de acuerdos formales de pago cerrados sobre el total de interacciones efectivas con titulares.</p></div>
+                    <div class="f-box"><span class="f-txt">Fórmula Analítica</span>(Total Promesas de Pago Obtenidas / Total Cuentas Contactadas RPC) * 100</div>
+                </div>
+                <div class="item c-efi">
+                    <div><span class="badge b-efi">Eficiencia</span><strong>Monto Prometido (Promesa de Dinero)</strong><p>El valor total de la tubería o pipeline económico consolidado que los clientes se comprometieron a saldar durante las negociaciones exitosas de la campaña de cobro.</p></div>
+                    <div class="f-box"><span class="f-txt">Fórmula Analítica</span>∑(Valor Económico de los Compromisos Registrados en Sistema)</div>
+                </div>
+                <div class="item c-efi">
+                    <div><span class="badge b-efi">Eficiencia</span><strong>Monto Roto (Promesas Caídas)</strong><p>El valor en dinero de los compromisos adquiridos por los usuarios que vencieron en el calendario operativo de recaudos y nunca se hicieron efectivos en los bancos.</p></div>
+                    <div class="f-box"><span class="f-txt">Fórmula Analítica</span>∑(Valor Económico de Promesas Incumplidas tras Fecha Límite)</div>
+                </div>
+                <div class="item c-efi">
+                    <div><span class="badge b-efi">Eficiencia</span><strong>Efectividad de Promesas (Kept Rate)</strong><p>Indicador de cumplimiento de acuerdos. Mide qué porcentaje del dinero prometido por los clientes efectivamente se convirtió en recaudo real dentro del mes.</p></div>
+                    <div class="f-box"><span class="f-txt">Fórmula Analítica</span>(Monto de Promesas Pagadas Real / Monto Total Prometido $) * 100</div>
+                </div>
+                <div class="item c-efi">
+                    <div><span class="badge b-efi">Eficiencia</span><strong>Costo de Recaudo sobre COP</strong><p>Porcentaje de gasto operativo invertido para recuperar cada peso de cartera. Controla la rentabilidad tecnológica y humana de la mesa de control de BI.</p></div>
+                    <div class="f-box"><span class="f-txt">Fórmula Analítica</span>(Gasto Operativo de Cobranza / Total Capital Recuperado) * 100</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECCIÓN 3: CONTACT CENTER (PRIMERA MITAD ATÓMICA) -->
+        <div class="section-group">
+            <div class="title" style="color: var(--blue);">📞 3. Métricas Operativas de Contact Center y Productividad</div>
+            <div class="grid">
+                <div class="item c-cc">
+                    <div><span class="badge b-cc">Contact Center</span><strong>Contacto General (Hit Rate)</strong><p>Efectividad mecánica global de la base de datos de deudores. Es el porcentaje de llamadas e intentos de discado que logran ser respondidos por cualquier persona.</p></div>
+                    <div class="f-box"><span class="f-txt">Fórmula Analítica</span>(Total Llamadas Contestadas / Total Intentos de Marcación) * 100</div>
+                </div>
+                <div class="item c-cc">
+                    <div><span class="badge b-cc">Contact Center</span><strong>Contacto con Titular (RPC Rate)</strong><p>Indicador clave de localización y perfilamiento. Mide cuántas de las llamadas contestadas por el marcador automático corresponden de forma efectiva al deudor titular directo.</p></div>
+                    <div class="f-box"><span class="f-txt">Fórmula Analítica</span>(Total Contactos con el Titular / Total Llamadas Contestadas) * 100</div>
+                </div>
+                <div class="item c-cc">
+                    <div><span class="badge b-cc">Contact Center</span><strong>Contactabilidad Efectiva (Effective Rate)</strong><p>Rendimiento integral del embudo del Dialer. Mide la proporción de contactos útiles con el titular alcanzados sobre el universo de gestiones enviadas al marcador.</p></div>
+
+</div>
+                    <div class="item c-cc">
+                    <div><span class="badge b-cc">Contact Center</span><strong>Dialer (Marcador Predictivo)</strong><p>Motor de software que automatiza el flujo de salida de llamadas de forma algorítmica. Calcula estadísticamente el TMO y la disponibilidad para entregar conexiones humanas útiles.</p></div>
+                    <div class="f-box"><span class="f-txt">Mesa de Control</span>Optimiza la productividad eliminando el discado manual del asesor.</div>
+                </div>
+                <div class="item c-cc">
+                    <div><span class="badge b-cc">Contact Center</span><strong>Productividad Operativa</strong><p>Medición del rendimiento transaccional diario del asesor. Valora de forma cruzada la cantidad de gestiones procesadas, llamadas útiles RPC y el apego a las metas de ocupación.</p></div>
+                    <div class="f-box"><span class="f-txt">Fórmula Analítica</span>(Total Llamadas Atendidas / Tiempo Logueado Efectivo)</div>
+                </div>
+            </div> 
+        </div> 
+
+        <!-- SECCIÓN 4: CALIDAD -->
+        <div class="section-group">
+            <div class="title" style="color: var(--rose);">🛡️ 4. Experiencia del Cliente, Calidad y Riesgo Legal</div>
+            <div class="grid">
+                <div class="item c-cal">
+                    <div><span class="badge b-cal">Calidad</span><strong>Tasa de Abandono (Regulación Dialer)</strong><p>Llamadas contestadas por clientes que el Dialer cuelga automáticamente al no encontrar un asesor libre. El techo legal estricto en Colombia es del 3.00%.</p></div>
+                    <div class="f-box"><span class="f-txt">Fórmula Analítica</span>(Llamadas Contestadas Abandonadas / Total Llamadas Contestadas) * 100</div>
+                </div>
+                <div class="item c-cal">
+                    <div><span class="badge b-cal">Calidad</span><strong>Tasa de Conversión WhatsApp</strong><p>Eficiencia de autogestión digital. Mide cuántos de los mensajes salientes interactivos disparados derivan en una respuesta real y negociación por parte del deudor.</p></div>
+                    <div class="f-box"><span class="f-txt">Fórmula Analítica</span>(Clientes que Responden el Bot de Cobro / Mensajes Entregados) * 100</div>
+                </div>
+                <div class="item c-cal">
+                    <div><span class="badge b-cal">Calidad</span><strong>NTP / NPS de Cobranza</strong><p>Evaluación ética del trato comercial de la campaña. Mide el índice neto de satisfacción del deudor sobre las alternativas y el respeto brindado en la llamada telefónica.</p></div>
+                    <div class="f-box"><span class="f-txt">Fórmula Analítica</span>% Clientes Promotores (9-10) - % Clientes Detractores (1-6)</div>
+                </div>
+                <div class="item c-cal">
+                    <div><span class="badge b-cal">Calidad</span><strong>Tasa de Infracción Normativa (Ley 2300)</strong><p>Indicador de riesgo legal más sensible en Colombia. Porcentaje de deudores expuestos a excesos de reintentos semanales o llamadas fuera del horario legal.</p></div>
+                    <div class="f-box"><span class="f-txt">Fórmula Analítica</span>(Cuentas con Alertas Fuera de Ley / Total Cuentas Gestionadas) * 100</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECCIÓN 5: CIENCIA DE DATOS -->
+        <div class="section-group">
+            <div class="title" style="color: var(--amber);">🧠 5. Fundamentos Estadísticos y Modelamiento Analítico (Ciencia de Datos)</div>
+            <div class="grid">
+                <div class="item c-est">
+                    <div><span class="badge b-est">Estadística</span><strong>Media Histórica de Control (μ)</strong><p>El promedio aritmético que establece la línea base de un proceso bajo control Six Sigma. Representa el valor central esperado de una métrica operativa (como la tasa de promesas rotas del 8.20%).</p></div>
+                    <div class="f-box"><span class="f-txt">Fórmula Analítica</span>μ = (∑ X_i) / N</div>
+                </div>
+                <div class="item c-est">
+                    <div><span class="badge b-est">Estadística</span><strong>Desviación Estándar (σ)</strong><p>Medida de dispersión que calcula qué tanto se alejan los datos diarios (Tasa PPR o promesas rotas) respecto a la media central μ del portafolio, auditando la estabilidad operativa.</p></div>
+                    <div class="f-box"><span class="f-txt">Fórmula Analítica</span>σ = √[ ∑(X_i - μ)² / N ]</div>
+                </div>
+                <div class="item c-est">
+                    <div><span class="badge b-est">Estadística</span><strong>Límites de Control Crítico (UCL / LCL)</strong><p>Banda elástica de calidad Six Sigma fijada a ±3 Desviaciones Estándar de la media base. El **UCL (12.50%)** marca el techo de alarma operativa, y el **LCL (3.90%)** el piso de alta eficiencia.</p></div>
+                    <div class="f-box"><span class="f-txt">Concepto Clave</span>SPC (Statistical Process Control) para aislar variaciones comunes de crisis reales.</div>
+                </div>
+                <div class="item c-est">
+                    <div><span class="badge b-est">Metodología</span><strong>Análisis Descriptivo Cruzado de Canales</strong><p>Evaluación retrospectiva del portafolio en una línea de tiempo semanal. Correlaciona cómo el incremento de un canal digital (WhatsApp al 42.10%) absorbe el volumen y reduce la saturación de los canales telefónicos tradicionales.</p></div>
+                    <div class="f-box"><span class="f-txt">Mesa de BI</span>Entendimiento histórico y retrovisor de tendencias de caja ejecutadas.</div>
+                </div>
+                <div class="item c-est">
+                    <div><span class="badge b-est">Machine Learning</span><strong>Modelamiento Predictivo</strong><p>Uso de algoritmos avanzados e históricos para calcular probabilidades de eventos futuros. En EPIK, se utiliza para anticipar el riesgo de mora de una cuenta antes de consolidarse en el balance.</p></div>
+                    <div class="f-box"><span class="f-txt">Propósito</span>Migrar del análisis histórico reactivo al control probabilístico proactivo.</div>
+                </div>
+                <div class="item c-est">
+                    <div><span class="badge b-est">Machine Learning</span><strong>Segmentación por Algoritmo K-Means</strong><p>Modelo de aprendizaje no supervisado que agrupa de forma automatizada las cuentas de deudores en clústeres homogéneos basándose en la distancia matemática de sus variables intrínsecas.</p></div>
+                    <div class="f-box"><span class="f-txt">Concepto Clave</span>Agrupamiento descriptivo inteligente para asignación omnicanal automatizada.</div>
+                </div>
+                <div class="item c-est">
+                    <div><span class="badge b-est">Machine Learning</span><strong>Clústeres Predictivos (G1, G2 y G3)</strong><p>Segmentos de comportamiento: **G1 (Alta Fricción)** exige asesores senior telefónicos; **G2 (Alta Propensión Digital)** aísla cuentas para WhatsApp Bot; y **G3 (Comportamiento Regular)** concentra cuentas para Dialer.</p></div>
+                    <div class="f-box"><span class="f-txt">Clasificación</span>Asignación óptima de recursos para reducir el costo de recaudo.</div>
+                </div>
+                <div class="item c-est">
+                    <div><span class="badge b-est">Machine Learning</span><strong>Volumen Base y Score de Propensión</strong><p>El **Volumen Base** es el peso porcentual de un clúster sobre el inventario (ej: G2 es el 42.50%). El **Score de Propensión** es la probabilidad (0 a 100) de que una cuenta prefiera pagar de forma autónoma.</p></div>
+                    <div class="f-box"><span class="f-txt">Métrica ML</span>Filtro probabilístico para el enrutamiento inteligente en el core CRM.</div>
+                </div>
+                <div class="item c-est">
+                    <div><span class="badge b-est">Machine Learning</span><strong>Modelamiento Predictivo Random Forest</strong><p>Algoritmo supervisado basado en múltiples árboles de decisión combinados que calcula de forma probabilística el riesgo de impago en la etapa crítica de pre-vencimiento (7 días antes del vencimiento de la obligación).</p></div>
+                    <div class="f-box"><span class="f-txt">Concepto Clave</span>Anticipación predictiva orientada a la contención temprana del castigo de cartera.</div>
+                </div>
+                <div class="item c-est">
+                    <div><span class="badge b-est">Machine Learning</span><strong>Gini Importance (Importancia Gini)</strong><p>Métrica de machine learning que mide la ganancia de pureza analítica que aporta cada variable en los árboles de decisión de Random Forest, identificando el peso específico de cada campo para predecir el impago.</p></div>
+                    <div class="f-box"><span class="f-txt">Mesa de BI</span>Mide la relevancia matemática de un driver de comportamiento crediticio.</div>
+                </div>
+                <div class="item c-est">
+                    <div><span class="badge b-est">Machine Learning</span><strong>Clasificación Gini: Score de Riesgo (0.42)</strong><p>Variable con mayor peso predictivo en el Random Forest. Se calcula evaluando la contactabilidad y respuestas del cliente de las últimas 72 horas para anticipar promesas caídas a 7 días.</p></div>
+                    <div class="f-box"><span class="f-txt">Driver Predictivo 1</span>Demuestra que la interacción reciente supera al score inicial de buró.</div>
+                </div>
+             <!--    <div class="item c-est">
