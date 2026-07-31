@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>EPIK - Mesa de Control Gerencial</title>
+    <style>
+        :root { --bg: #f8fafc; --card: #ffffff; --dark: #f1f5f9; --txt: #0f172a; --muted: #475569; --border: #cbd5e1; --emerald: #059669; --red: #dc2626; --blue: #2563eb; --purple: #7c3aed; --amber: #d97706; }
+        body { background: var(--bg); color: var(--txt); font-family: -apple-system, sans-serif; margin: 0; padding: 24px; }
+        header { background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%); padding: 16px 24px; border-radius: 12px; margin-bottom: 20px; color: #fff; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+        header h1 { margin: 0; font-size: 22px; font-weight: 800; }
+        header p { margin: 4px 0 0 0; font-size: 12px; color: #c7d2fe; }
+        .stitle { font-size: 13px; font-weight: 700; text-transform: uppercase; margin: 20px 0 10px 0; border-left: 4px solid var(--emerald); padding-left: 8px; color: var(--muted); }
+        
+        .kpi-row { display: flex; gap: 16px; margin-bottom: 24px; flex-wrap: wrap; }
+        .kpi-c { flex: 1; min-width: 220px; background: var(--card); padding: 20px; border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02); }
+        .kpi-c p { margin: 0; font-size: 11px; color: var(--muted); text-transform: uppercase; font-weight: 600; }
+        .kpi-c .val { font-size: 30px; font-weight: 900; margin: 6px 0 2px 0; font-family: monospace; }
+        .kpi-c .sub { font-size: 11px; font-weight: 500; }
+        
+        .block-section { background: var(--card); padding: 24px; border-radius: 16px; border: 1px solid var(--border); box-shadow: 0 4px 6px rgba(0,0,0,0.05); margin-bottom: 32px; display: block; clear: both; }
+        .m-title { font-size: 15px; font-weight: bold; color: var(--txt); margin: 0 0 2px 0; }
+        .m-sub { font-size: 12px; color: var(--muted); margin: 0 0 16px 0; }
+        
+        table { width: 100%; border-collapse: collapse; text-align: left; font-size: 12.5px; margin-top: 12px; border: 1px solid var(--border); }
+        th { background: var(--dark); color: var(--muted); padding: 12px 14px; font-weight: 700; text-transform: uppercase; font-size: 11px; border: 1px solid var(--border); }
+        td { padding: 12px 14px; border: 1px solid var(--border); color: var(--txt); }
+        tr:hover { background: var(--dark); }
+        
+        .badge { padding: 2px 6px; border-radius: 4px; font-size: 10px; font-weight: bold; display: inline-block; }
+        .b-red { background: rgba(239,68,68,0.1); color: var(--red); }
+        .b-eme { background: rgba(16,185,129,0.1); color: var(--emerald); }
+        .b-blue { background: rgba(37,99,235,0.1); color: var(--blue); }
+        .b-amb { background: rgba(245,158,11,0.1); color: var(--amber); }
+        .bbox { background: #e2e8f0; border-radius: 4px; height: 12px; width: 60px; overflow: hidden; display: inline-block; vertical-align: middle; margin-right: 4px; }
+        .bfill { height: 100%; border-radius: 4px; }
+        .in-box { background: var(--dark); padding: 12px; border-radius: 0 8px 8px 0; font-size: 12px; line-height: 1.5; color: var(--muted); margin-top: 14px; border: 1px solid var(--border); border-left: 4px solid var(--emerald); }
+        .rec-panel { background-color: #fffbeb; border: 1px solid var(--border); border-left: 5px solid var(--amber); padding: 20px; border-radius: 12px; margin-top: 24px; display: block; clear: both; }
+        .final-panel { background-color: #f5f3ff; border: 1px solid var(--border); border-left: 5px solid var(--purple); padding: 20px; border-radius: 12px; margin-top: 24px; margin-bottom: 40px; display: block; clear: both; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>EPIK | Hub Gerencial de Control de Cartera</h1>
+        <p>Mesa de Control Macro: Monitoreo de Eficiencia Omnicanal, KPIs Consolidados de Recaudo e Impacto Monetario Semanal</p>
+    </header>
+
+    <div class="stitle">1. Resumen Consolidado de Recuperación del Portafolio</div>
+    <div class="kpi-row">
+        <div class="kpi-c">
+            <p>Monto Total Recaudado</p>
+            <div class="val" style="color: var(--emerald);">$101.6M COP</div>
+            <div class="sub" style="color: var(--emerald);">▲ +12% sobre proyección base</div>
+        </div>
+        <div class="kpi-c">
+            <p>Meta Presupuestal Mensual</p>
+            <div class="val" style="color: var(--blue);">$137.0M COP</div>
+            <div class="sub" style="color: var(--blue);">Efectividad acumulada: 74.15%</div>
+        </div>
+        <div class="kpi-c">
+            <p>Costo de Recaudo s/ COP</p>
+            <div class="val" style="color: var(--purple);">4.80%</div>
+            <div class="sub" style="color: var(--emerald);">▼ -1.5% mitigado por automatización</div>
+        </div>
+    </div>
+
+    <!-- SECCIÓN 2: DESEMPEÑO FINANCIERO ORIGINAL COMPLETO -->
+    <div class="block-section">
+        <div class="m-title">2. Evolución del Recaudo y Efectividad por Línea de Tiempo</div>
+        <div class="m-sub">Monitoreo de ingresos recuperados e inventario de promesas vigentes (PTP) por corte semanal</div>
+        <table>
+            <thead>
+                <tr>
+                    <th>Línea de Tiempo</th>
+                    <th>Promesas Cargadas (PTP)</th>
+                    <th>Monto Total Prometido</th>
+                    <th>Dinero Recaudado Real</th>
+                    <th>Efectividad Real (Kept Rate)</th>
+                    <th>Estado del Tramo</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td style="font-weight: bold;">Semana 1 (Línea Base)</td>
+                    <td>420 PTP</td>
+                    <td>$32.5M COP</td>
+                    <td>$21.4M COP</td>
+                    <td><div class="bbox"><div class="bfill" style="width: 65%; background: var(--amber);"></div></div> 65.8%</td>
+                    <td><span class="badge b-amb">Cierre Regular</span></td>
+                </tr>
+                <tr>
+                    <td style="font-weight: bold;">Semana 2 (Transición)</td>
+                    <td>485 PTP</td>
+                    <td>$45.1M COP</td>
+                    <td>$31.2M COP</td>
+                    <td><div class="bbox"><div class="bfill" style="width: 69%; background: var(--amber);"></div></div> 69.1%</td>
+                    <td><span class="badge b-amb">En Observación</span></td>
+                </tr>
+                <tr>
+                    <td style="font-weight: bold; color: var(--emerald);">Semana 3 (Plan de Choque)</td>
+                    <td style="font-weight: bold;">515 PTP</td>
+                    <td style="font-weight: bold;">$60.7M COP</td>
+                    <td style="font-weight: bold; color: var(--emerald);">$49.0M COP</td>
+                    <td><div class="bbox"><div class="bfill" style="width: 80%; background: var(--emerald);"></div></div> 80.7%</td>
+                    <td><span class="badge b-eme">Meta Superada</span></td>
+                </tr>
+            </tbody>
+        </table>
+        <div class="in-box"><strong>Insight Financiero Colectivo:</strong> La Semana 3 consolida el impacto del Plan de Choque, elevando el Kept Rate al 80.7% y capturando $49.0M COP directos en caja. Esto demuestra que la aceleración de promesas responde positivamente a los flujos de recordatorios automatizados intensificados antes del día de corte bancario.</div>
+    </div>
+
+
+
+        <!-- SECCIÓN 3: MATRIZ DE CANALES CORREGIDA AL 100% VERTICAL -->
+    <div class="block-section">
+        <div class="m-title">3. Distribución y Comportamiento del Tráfico por Canal (Share de Contactabilidad)</div>
+        <div class="m-sub">Auditoría macro vertical de participación de interacciones ejecutadas por el sistema omnicanal</div>
+        <table>
+            <thead>
+                <tr>
+                    <th>Canal de Gestión Activado</th>
+                    <th>Semana 1 (Línea Base)</th>
+                    <th>Semana 2 (Transición)</th>
+                    <th>Semana 3 (Plan de Choque)</th>
+                    <th>Tendencia Operativa</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td style="font-weight: bold; color: var(--emerald);">💬 WhatsApp Business Bot</td>
+                    <td style="text-align: center; font-family: monospace;">15.0%</td>
+                    <td style="text-align: center; font-family: monospace;">28.0%</td>
+                    <td style="text-align: center; font-family: monospace; font-weight: bold; color: var(--emerald);">42.1%</td>
+                    <td><div class="bbox"><div class="bfill" style="width: 42%; background: var(--emerald);"></div></div> <span class="badge b-eme">📈 Alza</span></td>
+                </tr>
+                <tr>
+                    <td style="font-weight: bold; color: var(--blue);">📞 Marcación Predictiva (Dialer)</td>
+                    <td style="text-align: center; font-family: monospace;">45.0%</td>
+                    <td style="text-align: center; font-family: monospace;">35.0%</td>
+                    <td style="text-align: center; font-family: monospace; color: var(--muted);">25.9%</td>
+                    <td><div class="bbox"><div class="bfill" style="width: 25%; background: var(--blue);"></div></div> <span class="badge b-blue">📉 Baja</span></td>
+                </tr>
+                <tr>
+                    <td style="font-weight: bold; color: var(--amber);">📱 SMS Interactivo Saliente</td>
+                    <td style="text-align: center; font-family: monospace;">22.0%</td>
+                    <td style="text-align: center; font-family: monospace;">20.0%</td>
+                    <td style="text-align: center; font-family: monospace; color: var(--muted);">18.0%</td>
+                    <td><div class="bbox"><div class="bfill" style="width: 18%; background: var(--amber);"></div></div> <span class="badge b-amb">Estable</span></td>
+                </tr>
+                <tr>
+                    <td style="font-weight: bold; color: var(--muted);">✉️ Email Preventivo Masivo</td>
+                    <td style="text-align: center; font-family: monospace;">18.0%</td>
+                    <td style="text-align: center; font-family: monospace;">17.0%</td>
+                    <td style="text-align: center; font-family: monospace; color: var(--muted);">14.0%</td>
+                    <td><div class="bbox"><div class="bfill" style="width: 14%; background: #94a3b8;"></div></div> <span class="badge" style="background: rgba(148,163,184,0.1); color: #64748b;">Estable</span></td>
+                </tr>
+                <tr style="background-color: var(--dark); font-weight: bold; border-top: 2px solid var(--border);">
+                    <td style="color: var(--purple);">🎯 TOTAL SHARE DE TRÁFICO</td>
+                    <td style="text-align: center; font-family: monospace; color: var(--purple);">100.0%</td>
+                    <td style="text-align: center; font-family: monospace; color: var(--purple);">100.0%</td>
+                    <td style="text-align: center; font-family: monospace; color: var(--purple);">100.0%</td>
+                    <td style="color: var(--emerald); font-size: 11px;">🟢 Cartera Cuadrada</td>
+                </tr>
+            </tbody>
+        </table>
+        <div class="in-box">
+            <strong>Análisis de Absorción Descriptiva Omnicanal:</strong> La matriz de datos demuestra una cuadratura del 100.0% vertical por semana. La estrategia de inyección automatizada elevó la participación de WhatsApp de un 15.0% a un 42.1% para la semana 3. Este incremento absorbió de manera directa el tráfico, reduciendo la dependencia sobre el Dialer humano (del 45.0% al 25.9%), lo que desplaza el costo operativo de llamadas e incrementa la liquidez del portafolio.
+        </div>
+    </div>
+
+    <!-- SECCIÓN 4: RECOMENDACIONES GERENCIALES ORIGINALES -->
+    <div class="rec-panel">
+        <h3 style="color: var(--amber); text-transform: uppercase; font-size: 13px; margin: 0 0 8px 0; font-weight: bold;">Highlights y Recomendaciones Estratégicas de la Gerencia</h3>
+        <p style="font-size: 12.5px; line-height: 1.5; color: var(--txt); margin: 0 0 8px 0;">1. **Acelerar la Migración al Canal de WhatsApp Business API:** Retirar masivamente el Clúster de deudores con alta propensión digital de las colas de marcación telefónica e inyectarlo en flujos conversacionales interactivos, forzando una reducción inmediata del Costo de Recaudo sobre COP.</p>
+        <p style="font-size: 12.5px; line-height: 1.5; color: var(--txt); margin: 0;">2. **Auditoría Estricta sobre Promesas Rotas en Dialer:** Mantener un control rígido mediante mallas analíticas sobre las campañas de llamadas humanas de la Semana 1 y 2, persiguiendo elevar el Kept Rate al umbral óptimo del 80% para estabilizar los flujos bancarios de la Fintech.</p>
+    </div>
+
+    <!-- SECCIÓN 5: CONCLUSIÓN GERENCIAL -->
+    <div class="final-panel">
+        <h3 style="color: var(--purple); text-transform: uppercase; font-size: 13px; margin: 0 0 8px 0; font-weight: bold;">Conclusión Ejecutiva de Control de Campaña</h3>
+        <p style="font-size: 12.5px; line-height: 1.4; color: var(--txt); margin: 0 0 8px 0;">La consolidación de un recaudo real de **$101.6M COP frente a la meta presupuestal de $137.0M COP** representa una ejecución de BI robusta y financieramente viable para el balance crediticio general de EPIK.</p>
+        <p style="font-size: 12.5px; line-height: 1.4; color: var(--txt); margin: 0;">El Plan de Choque omnicanal demuestra que la automatización de recordatorios no debilita la relación con el cliente; por el contrario, estimula acuerdos legítimos de autogestión y blinda el cumplimiento normativo exigido por los reguladores del sector financiero colombiano.</p>
+    </div>
+
+</body>
+</html>

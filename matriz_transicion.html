@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>EPIK - Matriz de Transición Predictiva</title>
+    <style>
+        :root { --bg: #f8fafc; --card: #ffffff; --dark: #f1f5f9; --txt: #0f172a; --muted: #475569; --border: #cbd5e1; --emerald: #059669; --blue: #2563eb; --purple: #7c3aed; --red: #dc2626; --amber: #d97706; }
+        body { background: var(--bg); color: var(--txt); font-family: -apple-system, sans-serif; margin: 0; padding: 24px; }
+        header { background: linear-gradient(135deg, #1e1b4b 0%, #1e293b 100%); padding: 16px 24px; border-radius: 12px; margin-bottom: 20px; color: #fff; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+        header h1 { margin: 0; font-size: 22px; font-weight: 800; }
+        header p { margin: 4px 0 0 0; font-size: 12px; color: #cbd5e1; }
+        .stitle { font-size: 13px; font-weight: 700; text-transform: uppercase; margin: 20px 0 10px 0; border-left: 4px solid var(--purple); padding-left: 8px; color: var(--muted); }
+        
+        .block-section { background: var(--card); padding: 24px; border-radius: 16px; border: 1px solid var(--border); box-shadow: 0 4px 6px rgba(0,0,0,0.05); margin-bottom: 24px; }
+        
+        table { width: 100%; border-collapse: collapse; text-align: left; font-size: 11.5px; border: 1px solid var(--border); }
+        th { padding: 10px 6px; font-weight: 700; text-transform: uppercase; font-size: 9.5px; border: 1px solid var(--border); text-align: center; }
+        th.h-pres { background: #e0f2fe; color: var(--blue); }
+        th.h-fut { background: #f3e8ff; color: var(--purple); }
+        th.h-std { background: var(--dark); color: var(--muted); }
+        td { padding: 10px 8px; border: 1px solid var(--border); color: var(--txt); vertical-align: middle; }
+        tr:hover { background: var(--dark); }
+        
+        .bg-green { background-color: rgba(5,150,105,0.08); color: var(--emerald); font-weight: bold; }
+        .bg-amber { background-color: rgba(217,119,6,0.08); color: var(--amber); font-weight: bold; }
+        .bg-red { background-color: rgba(220,38,38,0.08); color: var(--red); font-weight: bold; }
+        
+        /* Resaltador para la variable ganadora en la competencia Gini */
+        .gini-winner { background-color: #fdf4ff; border: 1px solid var(--purple) !important; font-weight: 900 !important; color: var(--purple) !important; }
+        
+        .badge { padding: 2px 6px; border-radius: 4px; font-size: 10px; font-weight: bold; display: inline-block; }
+        .b-red { background: rgba(220,38,38,0.1); color: var(--red); }
+        .b-eme { background: rgba(5,150,105,0.1); color: var(--emerald); }
+        .b-blue { background: rgba(37,99,235,0.1); color: var(--blue); }
+        .bbox { background: #e2e8f0; border-radius: 4px; height: 12px; width: 40px; overflow: hidden; display: inline-block; vertical-align: middle; margin-right: 2px; }
+        .bfill { height: 100%; border-radius: 4px; }
+        .in-box { background: var(--dark); padding: 14px; border-radius: 0 8px 8px 0; font-size: 12px; line-height: 1.5; color: var(--muted); margin-top: 14px; border: 1px solid var(--border); border-left: 4px solid var(--purple); }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>📊 EPIK | Matriz de Transición Predictiva Unificada</h1>
+        <p>Mesa de Control de BI: Apertura estricta del Índice Gini para auditoría visual de causas raíz e importancia de variables</p>
+    </header>
+
+    <div class="stitle">1. Matriz de Control Integral: Trazabilidad Temporal e Importancia Gini Abierta</div>
+    <div class="block-section">
+        <table>
+            <thead>
+                <!-- FILA 1: GRUPOS PRINCIPALES -->
+                <tr>
+                    <th rowspan="2" class="h-std" style="width: 140px;">Segmentación Clientes (K-Means)</th>
+                    <th colspan="4" class="h-pres">📍 SITUACIÓN ACTUAL (HOY DESCRIPTIVO)</th>
+                    <th colspan="5" class="h-fut">🔮 PROYECCIÓN Y PESO GINI (FUTURO A 7 DÍAS - RANDOM FOREST)</th>
+                    <th rowspan="2" class="h-std">Acción Operativa (Mesa BI)</th>
+                </tr>
+                <!-- FILA 2: SUB-COLUMNAS EXPANDIDAS -->
+                <tr>
+                    <th class="h-pres">Volumen</th>
+                    <th class="h-pres">Canal Activo</th>
+                    <th class="h-pres">RPC Rate</th>
+                    <th class="h-pres">Kept Rate</th>
+                    <th class="h-fut">Riesgo Crítico</th>
+                    <th class="h-fut" style="background-color: #faf5ff;">Gini Contacto (72h)</th>
+                    <th class="h-fut" style="background-color: #faf5ff;">Gini Historial</th>
+                    <th class="h-fut" style="background-color: #faf5ff;">Gini Tiempo Mora</th>
+                    <th class="h-fut">Monto Riesgo</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- CLÚSTER G1 -->
+                <tr>
+                    <td style="font-weight: bold; color: var(--red);">G1: Alta Fricción Crediticia</td>
+                    <td style="text-align: center; font-weight: 500;">24.10%</td>
+                    <td style="text-align: center;"><span class="badge b-red">Call Center Sr</span></td>
+                    <td class="bg-red" style="text-align: center;">11.3%</td>
+                    <td><div class="bbox"><div class="bfill" style="width:41%; background:var(--red);"></div></div> <span class="t-red">41.5%</span></td>
+                    <td class="bg-red" style="text-align: center;">85.4%</td>
+                    <!-- Competencia Gini Abierta: Gana Contacto por ser el más alto (resaltado) -->
+                    <td class="gini-winner" style="text-align: center;">0.42 👑</td>
+                    <td style="text-align: center; color: var(--muted);">0.28</td>
+                    <td style="text-align: center; color: var(--muted);">0.14</td>
+                    <td style="font-family: monospace; font-weight: bold; color: var(--red); text-align: right;">$38.4M COP</td>
+                    <td>Desviar cuentas con RPC nulo a mallas de visita física o cobro jurídico preventivo.</td>
+                </tr>
+
+
+                                <!-- CLÚSTER G2 -->
+                <tr>
+                    <td style="font-weight: bold; color: var(--emerald);">G2: Alta Propensión Digital</td>
+                    <td style="text-align: center; font-weight: 500;">42.50%</td>
+                    <td style="text-align: center;"><span class="badge b-eme">WhatsApp Bot</span></td>
+                    <td class="bg-green" style="text-align: center;">31.2%</td>
+                    <td><div class="bbox"><div class="bfill" style="width:89%; background:var(--emerald);"></div></div> <span class="t-green">89.2%</span></td>
+                    <td class="bg-green" style="text-align: center;">14.2%</td>
+                    <!-- Competencia Gini Abierta: Aquí gana Historial de Pagos -->
+                    <td style="text-align: center; color: var(--muted);">0.20</td>
+                    <td class="gini-winner" style="text-align: center;">0.48 👑</td>
+                    <td style="text-align: center; color: var(--muted);">0.12</td>
+                    <td style="font-family: monospace; font-weight: bold; color: var(--emerald); text-align: right;">$9.2M COP</td>
+                    <td>Mantener automatización masiva al 100% y habilitar links directos de pasarelas PSE.</td>
+                </tr>
+                <!-- CLÚSTER G3 -->
+                <tr>
+                    <td style="font-weight: bold; color: var(--blue);">G3: Comportamiento Regular</td>
+                    <td style="text-align: center; font-weight: 500;">33.40%</td>
+                    <td style="text-align: center;"><span class="badge b-blue">Dialer Predictivo</span></td>
+                    <td class="bg-amber" style="text-align: center;">18.0%</td>
+                    <td><div class="bbox"><div class="bfill" style="width:62%; background:var(--amber);"></div></div> <span class="t-amber">62.3%</span></td>
+                    <td class="bg-amber" style="text-align: center;">58.6%</td>
+                    <!-- Competencia Gini Abierta: Gana Contacto de nuevo -->
+                    <td class="gini-winner" style="text-align: center;">0.42 👑</td>
+                    <td style="text-align: center; color: var(--muted);">0.28</td>
+                    <td style="text-align: center; color: var(--muted);">0.14</td>
+                    <td style="font-family: monospace; font-weight: bold; color: var(--amber); text-align: right;">$22.1M COP</td>
+                    <td>Aplicar mallas de Six Sigma en Dialer para contener el desvío y re-confirmar por SMS.</td>
+                </tr>
+            </tbody>
+        </table>
+        
+        <div class="in-box">
+            <strong>Auditoría Visual de Importancia Gini (Análisis de BI):</strong> Al fragmentar el Índice Gini en tres columnas numéricas explícitas, la razón del riesgo crítico se vuelve autoexplicativa. Observen la corona (**👑**) en cada fila: representa la variable ganadora que acumuló mayor poder de decisión en el bosque de árboles. Para **G1** y **G3**, la subcolumna *Gini Contacto (0.42)* tritura al historial y al tiempo de mora, demostrando visualmente que **el motivo principal del riesgo es la falta de comunicación reciente**. En contraste, para el segmento digital **G2**, la variable reina es el *Gini Historial (0.48)*, confirmando que su bajo riesgo no es una casualidad horaria, sino un comportamiento financiero estructuralmente sano.
+        </div>
+    </div>
+
+</body>
+</html>
